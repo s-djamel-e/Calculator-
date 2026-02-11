@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>حاسبة الأرباح المتوازنة 🔐 | Cyber Balance</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ===== RESET و خلفيات سايبر متطورة ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0c1c 0%, #14182b 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: rotate(-45deg) translateY(-20%);
+            animation: gridMove 30s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% { transform: rotate(-45deg) translateY(-20%) translateX(-10%); }
+            100% { transform: rotate(-45deg) translateY(-30%) translateX(-20%); }
+        }
+
+        .cyber-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,255,255,0.1) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .cyber-glow2 {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,0,255,0.08) 0%, transparent 70%);
+            bottom: -200px;
+            left: -200px;
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1300px;
+        }
+
+        /* ===== شاشة القفل ===== */
+        .lock-screen {
+            background: rgba(8, 10, 24, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 0 50px rgba(0,255,255,0.2);
+            border-radius: 50px;
+            padding: 40px 30px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lock-screen::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #00ffff, #ff00ff);
+            background-size: 400% 400%;
+            border-radius: 52px;
+            z-index: -1;
+            animation: borderMove 12s ease infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes borderMove {
+            0%,100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .lock-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #00ffff;
+            border-radius: 50px;
+            padding: 10px 25px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            box-shadow: 0 0 15px rgba(0,255,255,0.3);
+        }
+
+        .encrypt-tag {
+            background: rgba(255,0,255,0.2);
+            border: 1px solid #ff00ff;
+            border-radius: 50px;
+            padding: 8px 20px;
+            color: #ff00ff;
+            font-size: 14px;
+        }
+
+        .lock-icon-main {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .lock-icon-main i {
+            font-size: 90px;
+            color: #00ffff;
+            text-shadow: 0 0 30px #00ffff;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .lock-title {
+            font-size: 40px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .matrix-code {
+            background: rgba(0,255,0,0.1);
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            padding: 5px 15px;
+            border-radius: 30px;
+            display: inline-block;
+            margin: 15px 0;
+            font-family: monospace;
+        }
+
+        .password-area {
+            max-width: 550px;
+            margin: 30px auto;
+        }
+
+        .input-group {
+            display: flex;
+            background: rgba(0,0,0,0.7);
+            border: 2px solid rgba(0,255,255,0.5);
+            border-radius: 60px;
+            padding: 5px;
+            transition: 0.3s;
+        }
+
+        .input-group:focus-within {
+            border-color: #00ffff;
+            box-shadow: 0 0 30px rgba(0,255,255,0.5);
+            transform: scale(1.02);
+        }
+
+        .input-icon {
+            padding: 0 20px;
+            color: #00ffff;
+            font-size: 22px;
+        }
+
+        .password-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 20px;
+            padding: 18px 0;
+            direction: ltr;
+            letter-spacing: 4px;
+        }
+
+        .password-input:focus {
+            outline: none;
+        }
+
+        .unlock-btn {
+            background: linear-gradient(145deg, #00ffff, #00a3cc);
+            border: none;
+            border-radius: 60px;
+            padding: 0 35px;
+            color: #0a0c1c;
+            font-weight: 700;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .unlock-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,255,255,0.5);
+        }
+
+        .error-message {
+            color: #ff00ff;
+            margin-top: 15px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0%,100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .dev-credits {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0,255,255,0.3);
+        }
+
+        .dev-card {
+            background: rgba(255,0,255,0.08);
+            border: 1px solid #ff00ff;
+            border-radius: 50px;
+            padding: 12px 25px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.3s;
+        }
+
+        .dev-card:hover {
+            background: rgba(255,0,255,0.2);
+            transform: translateY(-3px);
+        }
+
+        .dev-card i {
+            color: #ff00ff;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+
+        /* ===== شاشة الأداة (مخفية في البداية) ===== */
+        .tool-screen {
+            display: none;
+            background: rgba(8, 10, 24, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 50px;
+            padding: 40px;
+        }
+
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .tool-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .tool-title i {
+            font-size: 40px;
+            color: #00ffff;
+            text-shadow: 0 0 20px #00ffff;
+        }
+
+        .tool-title h2 {
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .access-badge {
+            background: rgba(0,255,0,0.1);
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            padding: 8px 20px;
+            border-radius: 30px;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .calc-card {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(0,255,255,0.2);
+            border-radius: 30px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .calc-card:hover {
+            border-color: #00ffff;
+            box-shadow: 0 0 30px rgba(0,255,255,0.2);
+        }
+
+        .calc-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #00ffff;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid rgba(0,255,255,0.3);
+            border-radius: 15px;
+            color: white;
+            font-size: 16px;
+            margin-bottom: 15px;
+            direction: ltr;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 20px rgba(0,255,255,0.3);
+        }
+
+        .btn {
+            background: rgba(0,255,255,0.1);
+            border: 1px solid rgba(0,255,255,0.3);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #00ffff, #00a3cc);
+            border: none;
+            color: #0a0c1c;
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,255,255,0.4);
+        }
+
+        .btn:hover {
+            background: rgba(0,255,255,0.2);
+            border-color: #00ffff;
+        }
+
+        .result-box {
+            background: rgba(0,255,255,0.05);
+            border: 1px solid rgba(0,255,255,0.3);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .result-text {
+            font-family: 'Courier New', monospace;
+            color: #00ffff;
+            font-size: 16px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .progress-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 12px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 20px;
+            border: 1px solid rgba(0,255,255,0.3);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            border-radius: 20px;
+            transition: width 0.5s;
+        }
+
+        .team-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 50px;
+        }
+
+        .team-member {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            padding: 10px 25px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .team-member i {
+            color: #ff00ff;
+            font-size: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .input-group {
+                flex-direction: column;
+                border-radius: 30px;
+            }
+            .unlock-btn {
+                width: 100%;
+                justify-content: center;
+                padding: 15px;
+                margin-top: 5px;
+            }
+            .lock-title {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cyber-grid"></div>
+    <div class="cyber-glow"></div>
+    <div class="cyber-glow2"></div>
+
+    <div class="container">
+        <!-- ======= شاشة القفل ======= -->
+        <div id="lockScreen" class="lock-screen">
+            <div class="lock-header">
+                <div class="badge">
+                    <i class="fas fa-shield-haltered"></i>
+                    <span>SECURE NODE</span>
+                </div>
+                <span class="encrypt-tag">
+                    <i class="fas fa-lock"></i> AES-256
+                </span>
+            </div>
+
+            <div class="lock-icon-main">
+                <i class="fas fa-fingerprint"></i>
+            </div>
+            <div style="text-align: center;">
+                <h1 class="lock-title">BIOMETRIC LOCK</h1>
+                <span class="matrix-code">ROOT::ACCESS::PROTECTED</span>
+            </div>
+
+            <div class="password-area">
+                <div class="input-group">
+                    <span class="input-icon"><i class="fas fa-key"></i></span>
+                    <input type="password" id="passwordInput" class="password-input" placeholder="••••••••" autocomplete="off">
+                    <button id="unlockBtn" class="unlock-btn">
+                        <i class="fas fa-unlock-alt"></i>
+                        <span>UNLOCK</span>
+                    </button>
+                </div>
+                <div id="errorMsg" class="error-message">
+                    <i class="fas fa-skull-crossbones"></i>
+                    <span>ACCESS DENIED - INVALID CREDENTIALS</span>
+                </div>
+            </div>
+
+            <!-- فريق العمل في شاشة القفل -->
+            <div class="dev-credits">
+                <div class="dev-card">
+                    <i class="fas fa-crown"></i>
+                    <span>Senouci Djamel Eddine</span>
+                </div>
+                <div class="dev-card">
+                    <i class="fas fa-shield"></i>
+                    <span>Houari</span>
+                </div>
+                <div class="dev-card">
+                    <i class="fas fa-microchip"></i>
+                    <span>Lahcen</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======= شاشة الأداة (مخفية) ======= -->
+        <div id="toolScreen" class="tool-screen">
+            <div class="tool-header">
+                <div class="tool-title">
+                    <i class="fas fa-balance-scale"></i>
+                    <h2>حاسبة الأرباح المتوازنة</h2>
+                </div>
+                <span class="access-badge">
+                    <i class="fas fa-check-circle"></i> ACCESS GRANTED
+                </span>
+            </div>
+
+            <!-- مدخلات المضاعفات -->
+            <div class="calc-grid">
+                <div class="calc-card">
+                    <div class="calc-header">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>Multipliers</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div>
+                            <label style="color: #00ffff; display: block; margin-bottom: 5px;">WIN multiplier</label>
+                            <input type="number" id="mult1" class="input-field" value="2.0" step="0.1">
+                        </div>
+                        <div>
+                            <label style="color: #00ffff; display: block; margin-bottom: 5px;">NULL multiplier</label>
+                            <input type="number" id="mult2" class="input-field" value="12.0" step="0.1">
+                        </div>
+                        <div>
+                            <label style="color: #00ffff; display: block; margin-bottom: 5px;">LOSE multiplier</label>
+                            <input type="number" id="mult3" class="input-field" value="20.0" step="0.1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الإعدادات -->
+                <div class="calc-card">
+                    <div class="calc-header">
+                        <i class="fas fa-cog"></i>
+                        <span>Parameters</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div>
+                            <label style="color: #00ffff; display: block; margin-bottom: 5px;">Min entry</label>
+                            <input type="number" id="minVal" class="input-field" value="300" step="10">
+                        </div>
+                        <div>
+                            <label style="color: #00ffff; display: block; margin-bottom: 5px;">Max entry</label>
+                            <input type="number" id="maxVal" class="input-field" value="3000" step="10">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أزرار الحساب -->
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px;">
+                <button id="calcBalancedBtn" class="btn btn-primary" style="padding: 16px 40px;">
+                    <i class="fas fa-calculator"></i> Find Balanced Solution
+                </button>
+                <button id="calcNormalBtn" class="btn" style="background: rgba(0,0,0,0.6);">
+                    <i class="fas fa-chart-line"></i> Normal Calculation
+                </button>
+                <button id="lockBtn" class="btn" style="border-color: #ff00ff;">
+                    <i class="fas fa-lock"></i> Lock System
+                </button>
+            </div>
+
+            <!-- مؤشر التوازن -->
+            <div class="progress-section">
+                <i class="fas fa-chart-pie" style="color: #00ffff;"></i>
+                <span style="color: white;">Balance Score:</span>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+                </div>
+                <span id="progressPercent" style="color: #00ffff; font-weight: 700; min-width: 60px;">0%</span>
+            </div>
+
+            <!-- نتائج الحساب -->
+            <div class="result-box">
+                <div id="resultDisplay" class="result-text">
+                    ▶ Enter multipliers and click "Find Balanced Solution"
+                </div>
+            </div>
+
+            <!-- فريق العمل -->
+            <div class="team-row">
+                <div class="team-member">
+                    <i class="fas fa-user-secret"></i>
+                    <span><strong style="color: #00ffff;">Senouci Djamel Eddine</strong> - Lead</span>
+                </div>
+                <div class="team-member">
+                    <i class="fas fa-user-hacker"></i>
+                    <span><strong style="color: #ff00ff;">Houari</strong> - Security</span>
+                </div>
+                <div class="team-member">
+                    <i class="fas fa-user-ninja"></i>
+                    <span><strong style="color: #00ffff;">Lahcen</strong> - Systems</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        //           خوارزميات الحساب المتوازن
+        //    مترجمة من balanced_calculator.py إلى JS
+        // ============================================
+
+        // ----- الدالة الأساسية: إيجاد أرباح متوازنة جداً (Very Balanced) -----
+        function findVeryBalancedProfits(mult1, mult2, mult3, minVal = 300, maxVal = 3000) {
+            let bestVals = null;
+            let bestProfits = null;
+            let bestBalance = Infinity; // فرق أكبر ربح وأصغر ربح
+
+            // نبحث عن قيمة P (الربح المستهدف) من 100 إلى 5000 بخطوة 100
+            for (let targetProfit = 100; targetProfit <= 5000; targetProfit += 100) {
+                // تطبيق طريقة التكرار (Fixed-point iteration)
+                let v1 = 1000, v2 = 1000, v3 = 1000;
+                for (let iter = 0; iter < 60; iter++) {
+                    let v1_new = (targetProfit + v2 + v3) / mult1;
+                    let v2_new = (targetProfit + v1_new + v3) / mult2;
+                    let v3_new = (targetProfit + v1_new + v2_new) / mult3;
+                    
+                    // تقارب؟
+                    if (Math.abs(v1_new - v1) < 1 && Math.abs(v2_new - v2) < 1 && Math.abs(v3_new - v3) < 1) {
+                        v1 = v1_new; v2 = v2_new; v3 = v3_new;
+                        break;
+                    }
+                    v1 = v1_new; v2 = v2_new; v3 = v3_new;
+                }
+
+                // تقريب القيم لمضاعفات 10
+                v1 = Math.round(v1 / 10) * 10;
+                v2 = Math.round(v2 / 10) * 10;
+                v3 = Math.round(v3 / 10) * 10;
+
+                // فرض الحدود
+                v1 = Math.min(maxVal, Math.max(minVal, v1));
+                v2 = Math.min(maxVal, Math.max(minVal, v2));
+                v3 = Math.min(maxVal, Math.max(minVal, v3));
+
+                // حساب الأرباح الفعلية
+                let p1 = mult1 * v1 - v2 - v3;
+                let p2 = mult2 * v2 - v1 - v3;
+                let p3 = mult3 * v3 - v1 - v2;
+
+                if (p1 > 0 && p2 > 0 && p3 > 0) {
+                    let maxP = Math.max(p1, p2, p3);
+                    let minP = Math.min(p1, p2, p3);
+                    let balance = maxP - minP; // نريد أقل فرق
+                    if (balance < bestBalance) {
+                        bestBalance = balance;
+                        bestVals = [v1, v2, v3];
+                        bestProfits = [p1, p2, p3];
+                    }
+                }
+            }
+
+            // إذا لم نجد حلاً بالتكرار، نستخدم بحثاً شاملاً محدوداً
+            if (!bestVals) {
+                // شبكة بحث بخطوات كبيرة
+                for (let v1 = minVal; v1 <= maxVal; v1 += 50) {
+                    for (let v2 = minVal; v2 <= maxVal; v2 += 50) {
+                        for (let v3 = minVal; v3 <= maxVal; v3 += 50) {
+                            let p1 = mult1 * v1 - v2 - v3;
+                            let p2 = mult2 * v2 - v1 - v3;
+                            let p3 = mult3 * v3 - v1 - v2;
+                            if (p1 > 0 && p2 > 0 && p3 > 0) {
+                                let maxP = Math.max(p1, p2, p3);
+                                let minP = Math.min(p1, p2, p3);
+                                let balance = maxP - minP;
+                                if (balance < bestBalance) {
+                                    bestBalance = balance;
+                                    bestVals = [v1, v2, v3];
+                                    bestProfits = [p1, p2, p3];
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            return { bestVals, bestProfits, bestBalance };
+        }
+
+        // ----- دالة الحساب العادي (بدون توازن) -----
+        function calculateNormal(mult1, mult2, mult3, v1, v2, v3) {
+            let p1 = mult1 * v1 - v2 - v3;
+            let p2 = mult2 * v2 - v1 - v3;
+            let p3 = mult3 * v3 - v1 - v2;
+            return { p1, p2, p3 };
+        }
+
+        // ============================================
+        //            التحكم في الواجهة
+        // ============================================
+        const CORRECT_PASSWORD = "hisoka444";
+
+        const lockScreen = document.getElementById('lockScreen');
+        const toolScreen = document.getElementById('toolScreen');
+        const passwordInput = document.getElementById('passwordInput');
+        const unlockBtn = document.getElementById('unlockBtn');
+        const errorMsg = document.getElementById('errorMsg');
+
+        // فتح القفل
+        function unlockSystem() {
+            if (passwordInput.value === CORRECT_PASSWORD) {
+                lockScreen.style.display = 'none';
+                toolScreen.style.display = 'block';
+                errorMsg.style.display = 'none';
+            } else {
+                errorMsg.style.display = 'flex';
+                passwordInput.value = '';
+                passwordInput.placeholder = 'ACCESS DENIED';
+                setTimeout(() => { passwordInput.placeholder = '••••••••'; }, 1500);
+            }
+        }
+
+        unlockBtn.addEventListener('click', unlockSystem);
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') unlockSystem();
+        });
+
+        // زر قفل النظام
+        document.getElementById('lockBtn').addEventListener('click', () => {
+            toolScreen.style.display = 'none';
+            lockScreen.style.display = 'block';
+            passwordInput.value = '';
+        });
+
+        // ============================================
+        //            منطق الحساب في الويب
+        // ============================================
+        const mult1Input = document.getElementById('mult1');
+        const mult2Input = document.getElementById('mult2');
+        const mult3Input = document.getElementById('mult3');
+        const minValInput = document.getElementById('minVal');
+        const maxValInput = document.getElementById('maxVal');
+        const resultDisplay = document.getElementById('resultDisplay');
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+
+        // تحديث شريط التقدم
+        function setProgress(percent) {
+            let p = Math.min(100, Math.max(0, percent));
+            progressFill.style.width = p + '%';
+            progressPercent.innerText = p.toFixed(1) + '%';
+        }
+
+        // عرض النتائج
+        function displayResult(bestVals, bestProfits, bestBalance) {
+            if (!bestVals) {
+                resultDisplay.innerHTML = '⚠️ No balanced solution found. Try different multipliers or ranges.';
+                setProgress(0);
+                return;
+            }
+
+            let v1 = bestVals[0], v2 = bestVals[1], v3 = bestVals[2];
+            let p1 = bestProfits[0], p2 = bestProfits[1], p3 = bestProfits[2];
+            let avgProfit = (p1 + p2 + p3) / 3;
+            let stdDev = Math.sqrt(((p1-avgProfit)**2 + (p2-avgProfit)**2 + (p3-avgProfit)**2) / 3);
+            let maxDiff = Math.max(p1,p2,p3) - Math.min(p1,p2,p3);
+            let balanceRatio = avgProfit > 0 ? (1 - (stdDev / avgProfit)) * 100 : 0;
+            balanceRatio = Math.min(100, Math.max(0, balanceRatio));
+
+            let html = `
+                <span style="color:#ff00ff;">BALANCED SOLUTION</span> ═══════════<br>
+                <span style="color:#00ffff;">Entry Prices:</span><br>
+                &nbsp;&nbsp;WIN  : ${v1.toFixed(0)}<br>
+                &nbsp;&nbsp;NULL : ${v2.toFixed(0)}<br>
+                &nbsp;&nbsp;LOSE : ${v3.toFixed(0)}<br><br>
+                <span style="color:#00ffff;">Balanced Profits:</span><br>
+                &nbsp;&nbsp;WIN  : ${p1.toFixed(2)}<br>
+                &nbsp;&nbsp;NULL : ${p2.toFixed(2)}<br>
+                &nbsp;&nbsp;LOSE : ${p3.toFixed(2)}<br><br>
+                <span style="color:#00ffff;">Balance Analysis:</span><br>
+                &nbsp;&nbsp;Average Profit : ${avgProfit.toFixed(2)}<br>
+                &nbsp;&nbsp;Std Deviation  : ${stdDev.toFixed(2)}<br>
+                &nbsp;&nbsp;Max Difference : ${maxDiff.toFixed(2)}<br>
+                &nbsp;&nbsp;Balance Score  : ${balanceRatio.toFixed(1)}%
+            `;
+            if (balanceRatio >= 95) html += ' 🎯 Excellent Balance!';
+            else if (balanceRatio >= 90) html += ' ✅ Very Good Balance';
+            else if (balanceRatio >= 85) html += ' 👍 Good Balance';
+            else html += ' ⚠️ Acceptable Balance';
+
+            resultDisplay.innerHTML = html;
+            setProgress(balanceRatio);
+        }
+
+        // الحساب المتوازن
+        function calculateBalanced() {
+            let mult1 = parseFloat(mult1Input.value);
+            let mult2 = parseFloat(mult2Input.value);
+            let mult3 = parseFloat(mult3Input.value);
+            let minVal = parseInt(minValInput.value);
+            let maxVal = parseInt(maxValInput.value);
+            
+            if (isNaN(mult1) || isNaN(mult2) || isNaN(mult3) || isNaN(minVal) || isNaN(maxVal)) {
+                resultDisplay.innerHTML = '❌ Error: Please enter valid numbers.';
+                return;
+            }
+
+            resultDisplay.innerHTML = '🔍 Searching for balanced solution... <i class="fas fa-spinner fa-pulse"></i>';
+            setProgress(0);
+
+            // استخدام setTimeout لإتاحة تحديث الواجهة
+            setTimeout(() => {
+                let { bestVals, bestProfits } = findVeryBalancedProfits(mult1, mult2, mult3, minVal, maxVal);
+                displayResult(bestVals, bestProfits);
+            }, 50);
+        }
+
+        // الحساب العادي (نستخدم متوسط النطاق)
+        function calculateNormalHandler() {
+            let mult1 = parseFloat(mult1Input.value);
+            let mult2 = parseFloat(mult2Input.value);
+            let mult3 = parseFloat(mult3Input.value);
+            let minVal = parseInt(minValInput.value);
+            let maxVal = parseInt(maxValInput.value);
+            if (isNaN(mult1) || isNaN(mult2) || isNaN(mult3)) return;
+
+            let v1 = Math.round((minVal + maxVal) / 2 / 10) * 10;
+            let v2 = v1;
+            let v3 = v1;
+            let { p1, p2, p3 } = calculateNormal(mult1, mult2, mult3, v1, v2, v3);
+            let html = `
+                <span style="color:#ff00ff;">NORMAL CALCULATION</span> ═══════<br>
+                <span style="color:#00ffff;">Entry Prices (average):</span><br>
+                &nbsp;&nbsp;WIN  : ${v1}<br>
+                &nbsp;&nbsp;NULL : ${v2}<br>
+                &nbsp;&nbsp;LOSE : ${v3}<br><br>
+                <span style="color:#00ffff;">Profits:</span><br>
+                &nbsp;&nbsp;WIN  : ${p1.toFixed(2)}<br>
+                &nbsp;&nbsp;NULL : ${p2.toFixed(2)}<br>
+                &nbsp;&nbsp;LOSE : ${p3.toFixed(2)}<br>
+            `;
+            resultDisplay.innerHTML = html;
+            setProgress(0);
+        }
+
+        document.getElementById('calcBalancedBtn').addEventListener('click', calculateBalanced);
+        document.getElementById('calcNormalBtn').addEventListener('click', calculateNormalHandler);
+    </script>
+</body>
+</html>
